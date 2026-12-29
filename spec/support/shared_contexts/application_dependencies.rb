@@ -11,7 +11,7 @@ RSpec.shared_context "with application dependencies" do
 
   before do
     settings.with! Etcher.call(
-      SublimeTextKit::Container[:registry].remove_loader(2),
+      SublimeTextKit::Container[:registry].remove_loader(:xdg),
       project_roots: [SPEC_ROOT.join("support/fixtures/projects")],
       metadata_dir: temp_dir,
       session_path: temp_dir.join("Session.sublime_session"),
